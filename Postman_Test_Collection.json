@@ -1,0 +1,343 @@
+{
+  "info": {
+    "name": "图书馆管理系统 API 测试",
+    "description": "测试用户注册、登录、信息管理等功能",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "jwtToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. 用户注册",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testuser001\",\n  \"password\": \"password123\",\n  \"realName\": \"测试用户001\",\n  \"email\": \"testuser001@example.com\",\n  \"phone\": \"13800138001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "register"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. 用户登录",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const response = pm.response.json();",
+              "    if (response.code === 200 && response.data && response.data.token) {",
+              "        pm.collectionVariables.set('jwtToken', response.data.token);",
+              "        console.log('JWT Token saved:', response.data.token);",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testuser001\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. 获取当前用户信息",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/profile",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "profile"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. 更新用户信息",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"realName\": \"更新后的测试用户001\",\n  \"email\": \"updated001@example.com\",\n  \"phone\": \"13800138002\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/profile",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "profile"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. 修改密码",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"oldPassword\": \"password123\",\n  \"newPassword\": \"newpassword123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/change-password",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "change-password"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. 用新密码登录",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const response = pm.response.json();",
+              "    if (response.code === 200 && response.data && response.data.token) {",
+              "        pm.collectionVariables.set('jwtToken', response.data.token);",
+              "        console.log('New JWT Token saved:', response.data.token);",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testuser001\",\n  \"password\": \"newpassword123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. 获取会计科目列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/accounting-subjects",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "accounting-subjects"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. 获取根科目",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/accounting-subjects/root",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "accounting-subjects", "root"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9. 生成凭证编号",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/vouchers/generate-voucher-no",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "vouchers", "generate-voucher-no"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. 创建凭证",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"voucher\": {\n    \"voucherNo\": \"PZ20240114001\",\n    \"voucherDate\": \"2024-01-14\",\n    \"summary\": \"测试凭证-收到客户付款\",\n    \"status\": \"DRAFT\"\n  },\n  \"details\": [\n    {\n      \"subjectId\": 1,\n      \"debitAmount\": 10000.00,\n      \"creditAmount\": 0.00,\n      \"description\": \"收到现金\"\n    },\n    {\n      \"subjectId\": 2,\n      \"debitAmount\": 0.00,\n      \"creditAmount\": 10000.00,\n      \"description\": \"主营业务收入\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/vouchers",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "vouchers"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11. 获取凭证列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/vouchers",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "vouchers"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12. 搜索凭证",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/vouchers/search?page=0&size=10&sortBy=voucherDate&sortDir=desc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "vouchers", "search"],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            },
+            {
+              "key": "sortBy",
+              "value": "voucherDate"
+            },
+            {
+              "key": "sortDir",
+              "value": "desc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13. 用户登出",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/logout",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "logout"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
+
+

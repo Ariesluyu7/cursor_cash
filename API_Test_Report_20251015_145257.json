@@ -1,0 +1,32 @@
+﻿[
+    {
+        "Url":  "http://localhost:8081/api/auth/login",
+        "ApiName":  "鐢ㄦ埛鐧诲綍",
+        "Method":  "POST",
+        "Response":  "无法连接到远程服务器",
+        "ExpectedStatus":  200,
+        "Success":  false,
+        "ActualStatus":  0,
+        "Error":  "无法连接到远程服务器",
+        "Timestamp":  {
+                          "value":  "\/Date(1760511173049)\/",
+                          "DisplayHint":  2,
+                          "DateTime":  "2025年10月15日 14:52:53"
+                      }
+    },
+    {
+        "Url":  "http://localhost:8081/api/users/register",
+        "ApiName":  "鐢ㄦ埛娉ㄥ唽",
+        "Method":  "POST",
+        "Response":  "无法连接到远程服务器",
+        "ExpectedStatus":  200,
+        "Success":  false,
+        "ActualStatus":  0,
+        "Error":  "无法连接到远程服务器",
+        "Timestamp":  {
+                          "value":  "\/Date(1760511177158)\/",
+                          "DisplayHint":  2,
+                          "DateTime":  "2025年10月15日 14:52:57"
+                      }
+    }
+]

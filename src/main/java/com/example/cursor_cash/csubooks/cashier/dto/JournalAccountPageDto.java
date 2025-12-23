@@ -1,0 +1,27 @@
+package com.example.cursor_cash.csubooks.cashier.dto;
+
+import lombok.Data;
+
+/**
+ * 日记账账户分页查询 DTO
+ */
+@Data
+public class JournalAccountPageDto {
+    
+    private String bookId;
+    
+    private String accCode;
+    
+    private String accName;
+    
+    /**
+     * 页码（从1开始）
+     */
+    private Integer pageNum = 1;
+    
+    /**
+     * 每页大小
+     */
+    private Integer pageSize = 20;
+}
+
